@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Daftar Barang</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+  <h1 class="title">📦 Daftar Barang</h1>
+  <div class="action">
+    <a href="{{ url_for('add') }}"><button class="btn primary">+ Tambah Barang</button></a>
+  </div>
+  <br>
+  <div class="card-list">
+    {% for b in barang %}
+    <div class="card">
+      <h3>{{ b.nama_produk }}</h3>
+      <p>Harga: Rp {{ "{:,.0f}".format(b.harga) }}</p>
+      <p>Stok: {{ b.stok }}</p>
+      <p>{{ b.deskripsi }}</p>
+      <div class="card-actions">
+        <a href="{{ url_for('edit', id=b.id) }}"><button class="btn">EDIT</button></a>
+        <a href="{{ url_for('hapus', id=b.id) }}"><button class="btn danger">HAPUS</button></a>
+      </div>
+    </div>
+    {% else %}
+    <p class="empty">Belum ada barang</p>
+    {% endfor %}
+  </div>
+</div>
+</body>
+</html>
+
+
